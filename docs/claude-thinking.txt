@@ -76,30 +76,48 @@ distinction, and how liability shifts to the issuer when 3DS is used. Japan's ma
 the credit card security guidelines.
 
 Beyond that, there's stand-in processing where the network approves transactions on the issuer's behalf if their system goes down, the chargeback
-flow moving through dispute, chargeback, representment, and arbitration stages, and the installment sales law requirements around payment capacity surveys, credit card number handler registration, and PCI DSS compliance.
+flow moving through dispute, chargeback, representment, and arbitration stages, and the installment sales law requirements around payment capacity surveys, 
+credit card number handler registration, and PCI DSS compliance.
 
 Now I'm thinking through potential system design questions—a points redemption campaign system with event-driven processing and budget controls,
 or a reconciliation system that matches clearing files against internal records.
 
-There's also the legacy migration challenge: moving from a monolithic card core to a new platform without downtime, which PayPay Card is actually facing with their older Yahoo-era systems. That would involve a strangler fig pattern, dual-run with shadow traffic, data backfill using change data capture, and a careful cutover with reconciliation checks and rollback plans.
+There's also the legacy migration challenge: moving from a monolithic card core to a new platform without downtime, which PayPay Card is actually facing with their
+older Yahoo-era systems. That would involve a strangler fig pattern, dual-run with shadow traffic, data backfill using change data capture, and a careful cutover with 
+reconciliation checks and rollback plans.
 
-For each design question I'd need to cover requirements, capacity estimates, data models, flows, failure modes, and follow-ups. On the behavioral side, since I don't know the user's actual work history, I'll anchor answers on plausible generic backend experiences and have them swap in their real details where applicable.
+For each design question I'd need to cover requirements, capacity estimates, data models, flows, failure modes, and follow-ups. On the behavioral side, 
+since I don't know the user's actual work history, I'll anchor answers on plausible generic backend experiences and have them swap in their real details where applicable.
 
-For production incidents specifically, I should provide a worked template with structure and a sample story clearly marked as an example, with explicit guidance on what to replace with their own experience. I'm also thinking through team dynamics questions like code review conflicts, receiving critical feedback, disagree-and-commit situations, handling ambiguity, supporting struggling teammates, and managing on-call pressure.
+For production incidents specifically, I should provide a worked template with structure and a sample story clearly marked as an example, 
+with explicit guidance on what to replace with their own experience. I'm also thinking through team dynamics questions like code review conflicts, 
+receiving critical feedback, disagree-and-commit situations, handling ambiguity, supporting struggling teammates, and managing on-call pressure.
 
-For the international angle, I'd explore why PayPay Card matters—the largest cashless ecosystem in Japan, card and QR integration, scale, modernization challenges—plus how to work in English environments, navigate Japanese consensus-building (nemawashi), communicate with non-native speakers, and address relocation questions. I should also prepare 6-8 strong reverse questions with clear reasoning for why they're valuable, and sketch out the interview format itself.
+For the international angle, I'd explore why PayPay Card matters—the largest cashless ecosystem in Japan, card and QR integration, scale, modernization 
+challenges—plus how to work in English environments, navigate Japanese consensus-building (nemawashi), communicate with non-native speakers, 
+and address relocation questions. I should also prepare 6-8 strong reverse questions with clear reasoning for why they're valuable, and sketch out the interview format itself.
 
-I'm planning this as a substantial guide around 1000-1400 lines, organized with category codes like D1, S1, B1, T1, I1, R1 for future expansion. I'll include short English versions for key questions like motivation and self-intro, cross-reference existing docs like the interview-qa-bank and jd-fit guide, and update the README table with this new resource. I'll also prepare a commit message once the doc is ready.
+I'm planning this as a substantial guide around 1000-1400 lines, organized with category codes like D1, S1, B1, T1, I1, R1 for future expansion. 
+I'll include short English versions for key questions like motivation and self-intro, cross-reference existing docs like the interview-qa-bank and jd-fit guide, 
+and update the README table with this new resource. I'll also prepare a commit message once the doc is ready.
 
-Now I'm deciding on the filename and structure — going with `hardcore-interview-qa-cn.md` to match the user's phrasing, and organizing it with a positioning section first, then moving into the Q&A content by interview round.
+Now I'm deciding on the filename and structure — going with `hardcore-interview-qa-cn.md` to match the user's phrasing, and organizing it with a positioning section first, 
+then moving into the Q&A content by interview round.
 
-I'm setting up a categorization system using letter codes to distinguish between different question types: domain knowledge, system design, behavioral questions, team dynamics, and reverse questions the candidate should ask. For the technical rounds, I'll focus on English preparation with about 30 key questions as a baseline.
+I'm setting up a categorization system using letter codes to distinguish between different question types: 
+domain knowledge, system design, behavioral questions, team dynamics, and reverse questions the candidate should ask. For the technical rounds, 
+I'll focus on English preparation with about 30 key questions as a baseline.
 
-Now I'm mapping out the typical interview flow and which sections address each stage, then diving into the domain fundamentals starting with payment ecosystems—specifically the four-party model, money flows, and how different players like issuers and acquirers generate revenue. I'm also preparing for follow-up questions about regional variations in merchant fees and how companies like PayPay operate across multiple roles.
+Now I'm mapping out the typical interview flow and which sections address each stage, then diving into the domain fundamentals starting with payment ecosystems—specifically
+the four-party model, money flows, and how different players like issuers and acquirers generate revenue. I'm also preparing for follow-up questions about regional variations 
+in merchant fees and how companies like PayPay operate across multiple roles.
 
-Moving deeper, I need to explain why authorization, clearing, and settlement are separate phases rather than one atomic operation, then cover installment payment mechanics (リボ払い) including interest calculations, legal frameworks around lending caps, and the distinction between credit products and cash advances. Finally, I'm addressing fraud prevention through 3DS2 authentication flows, liability shifts, and the regulatory changes coming in March 2025 for e-commerce transactions.
+Moving deeper, I need to explain why authorization, clearing, and settlement are separate phases rather than one atomic operation, then cover installment payment mechanics (リボ払い) 
+including interest calculations, legal frameworks around lending caps, and the distinction between credit products and cash advances. Finally, I'm addressing fraud prevention through 
+3DS2 authentication flows, liability shifts, and the regulatory changes coming in March 2025 for e-commerce transactions.
 
-Now I'm looking at chargeback lifecycles and how they differ from refunds, plus what issuers must handle internally when disputes arise. Then there's the compliance layer — how regulations like the Installment Sales Act and PCI DSS constraints shape system architecture, particularly around cardholder data handling and tokenization strategies. I should keep this to six core domain questions and potentially fold PayPay's postpaid offerings into the broader discussion of why PayPay matters strategically.
+Now I'm looking at chargeback lifecycles and how they differ from refunds, plus what issuers must handle internally when disputes arise. Then there's the compliance layer — how 
+regulations like the Installment Sales Act and PCI DSS constraints shape system architecture, particularly around cardholder data handling and tokenization strategies. I should keep this to six core domain questions and potentially fold PayPay's postpaid offerings into the broader discussion of why PayPay matters strategically.
 
 For the systems design section, I'm tackling three major problems: first, a points redemption system that fires on every transaction during peak promotions with budget caps and idempotency guarantees; second, a clearing and reconciliation system that matches network settlement files against internal records to identify discrepancies and determine when money actually moves; and third, a legacy card system migration using strangler patterns, dual-run validation, and careful cutover planning with rollback safeguards.
 
